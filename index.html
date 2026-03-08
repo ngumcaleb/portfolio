@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NK | Full-Stack Developer & Designer — Buea, Cameroon</title>
+  <meta name="description" content="Software engineer with 4+ years experience in Laravel, React, Next.js, MySQL, and Graphic Design. Based in Buea, Cameroon. Founder of CodeSpring Innovations." />
+  <meta name="keywords" content="software engineer, full-stack developer, Buea, Cameroon, Laravel, React, Next.js, portfolio" />
+  <meta property="og:title" content="NK | Full-Stack Developer" />
+  <meta property="og:description" content="Premium portfolio of a full-stack developer in Buea, Cameroon." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Remixicon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50:  '#f0f0ff',
+              100: '#e0e1ff',
+              200: '#c7c8fe',
+              300: '#a5a7fd',
+              400: '#817cfa',
+              500: '#6358f5',
+              600: '#5438eb',
+              700: '#4828d6',
+              800: '#3b23ae',
+              900: '#322089',
+            },
+            accent: '#a78bfa',
+            dark:  '#0B0B18',
+            surface: '#13132a',
+            card: '#1a1a35',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-dark text-white font-sans antialiased overflow-x-hidden" id="body">
+
+  <!-- ============================================================ -->
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <!-- ============================================================ -->
+  <a href="https://wa.me/237672738725" target="_blank" rel="noopener" id="whatsapp-btn"
+     class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-green-500 hover:bg-green-400 text-white px-4 py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 hover:shadow-green-500/40 group">
+    <i class="ri-whatsapp-line text-2xl"></i>
+    <span class="text-sm font-semibold overflow-hidden max-w-0 group-hover:max-w-[120px] transition-all duration-300 whitespace-nowrap">Chat on WhatsApp</span>
+  </a>
+
+  <!-- ============================================================ -->
+  <!-- NAVIGATION -->
+  <!-- ============================================================ -->
+  <nav id="navbar" class="fixed top-0 w-full z-40 transition-all duration-500 py-4">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#hero" class="font-display font-800 text-2xl tracking-tighter flex items-center gap-0.5">
+        <span class="text-white">Ngum</span><span class="text-accent">Caleb</span><span class="text-white/50 text-xl">.</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-white/70">
+        <li><a href="#about"      class="nav-link hover:text-white transition-colors">About</a></li>
+        <li><a href="#skills"     class="nav-link hover:text-white transition-colors">Skills</a></li>
+        <li><a href="#experience" class="nav-link hover:text-white transition-colors">Experience</a></li>
+        <li><a href="#projects"   class="nav-link hover:text-white transition-colors">Projects</a></li>
+        <li><a href="#teaching"   class="nav-link hover:text-white transition-colors">Teaching</a></li>
+        <li><a href="#contact"    class="nav-link hover:text-white transition-colors">Contact</a></li>
+      </ul>
+
+      <!-- Right side actions -->
+      <div class="flex items-center gap-3">
+        <!-- Hire Me CTA -->
+        <a href="#contact"
+           class="hidden md:inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary-600/40">
+          Hire Me <i class="ri-arrow-right-line"></i>
+        </a>
+
+        <!-- Hamburger -->
+        <button id="hamburger" aria-label="Open menu"
+                class="md:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300 text-white">
+          <i class="ri-menu-3-line text-xl" id="hamburger-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+         class="mobile-menu-closed md:hidden absolute top-full left-0 w-full bg-surface/95 backdrop-blur-xl border-b border-white/10 overflow-hidden transition-all duration-400">
+      <ul class="flex flex-col gap-1 px-6 py-6 text-sm font-medium">
+        <li><a href="#about"      class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-white/10 transition-all text-white/80 hover:text-white">About</a></li>
+        <li><a href="#skills"     class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-white/10 transition-all text-white/80 hover:text-white">Skills</a></li>
+        <li><a href="#experience" class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-white/10 transition-all text-white/80 hover:text-white">Experience</a></li>
+        <li><a href="#projects"   class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-white/10 transition-all text-white/80 hover:text-white">Projects</a></li>
+        <li><a href="#teaching"   class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-white/10 transition-all text-white/80 hover:text-white">Teaching</a></li>
+        <li><a href="#contact"    class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-white/10 transition-all text-white/80 hover:text-white">Contact</a></li>
+        <li class="mt-2">
+          <a href="#contact" class="block w-full text-center bg-primary-600 hover:bg-primary-500 text-white py-3 rounded-xl font-semibold transition-all">
+            Hire Me &rarr;
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- HERO SECTION -->
+  <!-- ============================================================ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+
+    <!-- Background blobs -->
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="grid-bg"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 flex flex-col-reverse lg:flex-row items-center gap-16">
+
+      <!-- Text Content -->
+      <div class="flex-1 text-center lg:text-left">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-sm text-white/70 mb-6 backdrop-blur-sm animate-fade-down">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          Available for freelance work &mdash; Buea, Cameroon
+        </div>
+
+        <!-- Name -->
+        <h1 class="font-display font-extrabold text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight mb-4">
+          Hi, I'm <br/>
+          <span class="gradient-text">Ngum Caleb</span>
+        </h1>
+
+        <!-- Typewriter -->
+        <p class="text-xl md:text-2xl text-white/60 mb-8 font-light h-8">
+          <span id="typewriter" class="text-accent font-medium"></span><span class="typewriter-cursor">|</span>
+        </p>
+
+        <!-- Short bio -->
+        <p class="text-white/60 text-base md:text-lg max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+          Full-stack software engineer with <strong class="text-white">4+ years</strong> of experience building elegant, scalable web applications. Founder of <strong class="text-accent">CodeSpring Innovations</strong> in Buea.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <a href="#projects"
+             class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-500 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-primary-600/40 hover:-translate-y-1">
+            See My Work <i class="ri-arrow-right-line"></i>
+          </a>
+          <a href="resume.html" target="_blank"
+             class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:-translate-y-1 backdrop-blur-sm">
+            <i class="ri-file-text-line"></i> View Resume
+          </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex items-center gap-4 mt-10 justify-center lg:justify-start">
+          <span class="text-white/30 text-sm">Find me on</span>
+          <a href="https://github.com/ngumcaleb" target="_blank" aria-label="GitHub"
+             class="social-icon"><i class="ri-github-fill"></i></a>
+          <a href="https://www.linkedin.com/in/ngum-caleb-kegham-1a380b317/" target="_blank" aria-label="LinkedIn"
+             class="social-icon"><i class="ri-linkedin-fill"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=100091896206517" target="_blank" aria-label="Facebook"
+             class="social-icon"><i class="ri-facebook-fill"></i></a>
+          <a href="mailto:keghamngum@gmail.com" aria-label="Email"
+             class="social-icon"><i class="ri-mail-fill"></i></a>
+        </div>
+      </div>
+
+      <!-- Profile Photo -->
+      <div class="flex-shrink-0 flex justify-center">
+        <div class="profile-ring-container">
+          <div class="profile-glow"></div>
+          <div class="profile-ring">
+            <!-- Ensure image is styled B/W via CSS using grayscale class -->
+            <img src="assets/profile_updated.png" alt="Ngum Caleb" class="profile-photo grayscale hover:grayscale-0 transition-all duration-500" />
+          </div>
+          <!-- Floating badges -->
+          <div class="floating-badge floating-badge-top" data-aos="zoom-in" data-aos-delay="600">
+            <i class="ri-code-s-slash-line text-primary-400"></i>
+            <span>4+ Years Exp</span>
+          </div>
+          <div class="floating-badge floating-badge-bottom" data-aos="zoom-in" data-aos-delay="800">
+            <i class="ri-award-line text-accent"></i>
+            <span>Full-Stack Dev</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-6 w-full flex flex-col items-center justify-center gap-2 text-white/30 animate-bounce pointer-events-none">
+      <span class="text-xs uppercase tracking-widest hidden sm:block">Scroll</span>
+      <i class="fa-solid fa-arrow-down text-xl"></i>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ABOUT SECTION -->
+  <!-- ============================================================ -->
+  <section id="about" class="py-28 relative">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">Passionate Developer<br/>& Creative Thinker</h2>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-16 items-center mt-16">
+
+        <!-- About image -->
+        <div class="flex-shrink-0" data-aos="fade-right" data-aos-delay="100">
+          <div class="about-image-wrapper">
+            <img src="assets/profile_updated.png" alt="About photo" class="about-image grayscale hover:grayscale-0 transition-all duration-500" />
+            <div class="about-image-accent"></div>
+          </div>
+        </div>
+
+        <!-- About text -->
+        <div class="flex-1" data-aos="fade-left" data-aos-delay="200">
+          <p class="text-white/70 text-lg leading-relaxed mb-6">
+            I'm a self-driven software engineer based in <strong class="text-white">Buea, Cameroon</strong> 🇨🇲, with over 4 years of hands-on experience crafting modern, high-performance web applications. My passion lies at the intersection of clean code and beautiful user experiences.
+          </p>
+          <p class="text-white/70 text-lg leading-relaxed mb-10">
+            I've contributed to impactful projects like <strong class="text-accent">Examgo</strong> — a student study platform serving learners across Cameroon — and built <strong class="text-white">StockBasin</strong>, a comprehensive inventory management system. I'm also a proud member of <strong class="text-white">CodeTech Buea</strong> and the founder of <strong class="text-accent">CodeSpring Innovations</strong>, a tech community pushing the boundaries of software development in the Southwest region.
+          </p>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-10">
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="100">
+              <span class="stat-number">4+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+              <span class="stat-number">10+</span>
+              <span class="stat-label">Projects Completed</span>
+            </div>
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+              <span class="stat-number">50+</span>
+              <span class="stat-label">Students Taught</span>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2">
+            <span class="interest-tag">Web Development</span>
+            <span class="interest-tag">UI/UX Design</span>
+            <span class="interest-tag">Graphic Design</span>
+            <span class="interest-tag">Tech Education</span>
+            <span class="interest-tag">Open Source</span>
+            <span class="interest-tag">Community Building</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SKILLS SECTION -->
+  <!-- ============================================================ -->
+  <section id="skills" class="py-28 bg-surface relative overflow-hidden">
+    <div class="blob-soft blob-soft-1"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Tech Stack</span>
+        <h2 class="section-title">Skills & Technologies</h2>
+        <p class="section-subtitle">The tools and technologies I use to bring ideas to life.</p>
+      </div>
+
+      <!-- Skill categories -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
+
+        <!-- Frontend -->
+        <div class="skill-category-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-category-icon bg-blue-500/10 text-blue-400">
+            <i class="ri-layout-line text-2xl"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-4">Frontend</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge skill-badge-blue">HTML5</span>
+            <span class="skill-badge skill-badge-blue">CSS3</span>
+            <span class="skill-badge skill-badge-blue">JavaScript</span>
+            <span class="skill-badge skill-badge-blue">React.js</span>
+            <span class="skill-badge skill-badge-blue">Next.js</span>
+            <span class="skill-badge skill-badge-blue">Tailwind CSS</span>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-category-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="skill-category-icon bg-violet-500/10 text-violet-400">
+            <i class="ri-server-line text-2xl"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-4">Backend</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge skill-badge-violet">PHP</span>
+            <span class="skill-badge skill-badge-violet">Laravel</span>
+            <span class="skill-badge skill-badge-violet">MySQL</span>
+            <span class="skill-badge skill-badge-violet">REST APIs</span>
+            <span class="skill-badge skill-badge-violet">Node.js</span>
+          </div>
+        </div>
+
+        <!-- Design & Tools -->
+        <div class="skill-category-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="skill-category-icon bg-pink-500/10 text-pink-400">
+            <i class="ri-palette-line text-2xl"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-4">Design & Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge skill-badge-pink">Graphic Design</span>
+            <span class="skill-badge skill-badge-pink">Figma</span>
+            <span class="skill-badge skill-badge-pink">Photoshop</span>
+            <span class="skill-badge skill-badge-pink">Git & GitHub</span>
+            <span class="skill-badge skill-badge-pink">VS Code</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Big scrolling skill ticker -->
+      <div class="mt-16 overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+        <div class="skill-ticker">
+          <div class="skill-ticker-inner">
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Laravel</span>
+            <span>React.js</span><span>Next.js</span><span>MySQL</span><span>PHP</span>
+            <span>Tailwind CSS</span><span>Graphic Design</span><span>Figma</span><span>Git</span>
+            <!-- Duplicate for seamless loop -->
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Laravel</span>
+            <span>React.js</span><span>Next.js</span><span>MySQL</span><span>PHP</span>
+            <span>Tailwind CSS</span><span>Graphic Design</span><span>Figma</span><span>Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- EXPERIENCE SECTION -->
+  <!-- ============================================================ -->
+  <section id="experience" class="py-28 relative">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Journey</span>
+        <h2 class="section-title">Experience &<br/>Milestones</h2>
+      </div>
+
+      <div class="relative mt-16">
+        <!-- Timeline line (desktop) -->
+        <div class="hidden lg:block absolute left-1/2 -translate-x-px top-0 bottom-0 w-px bg-white/10"></div>
+
+        <!-- Timeline entries -->
+        <div class="flex flex-col gap-12">
+
+          <!-- Entry 1: CodeSpring Innovations (Founder) -->
+          <div class="timeline-entry lg:flex-row-reverse" data-aos="fade-left" data-aos-delay="100">
+            <div class="timeline-card">
+              <div class="timeline-icon bg-accent/10 text-accent border-accent/30">
+                <i class="ri-rocket-line text-xl"></i>
+              </div>
+              <div class="timeline-date">2022 – Present</div>
+              <h3 class="timeline-title">Founder & Lead Developer</h3>
+              <div class="timeline-company">
+                <i class="ri-building-line"></i> CodeSpring Innovations, Buea
+              </div>
+              <p class="timeline-desc">
+                Founded and lead a growing tech innovation hub in Buea, Southwest Cameroon. Drive product development, mentor junior developers, and build tools that solve real-world problems in the local tech ecosystem.
+              </p>
+              <span class="timeline-badge">Leadership</span>
+              <span class="timeline-badge">Full-Stack</span>
+              <span class="timeline-badge">Innovation</span>
+            </div>
+            <div class="timeline-dot-wrapper">
+              <div class="timeline-dot border-accent">
+                <div class="timeline-dot-inner bg-accent"></div>
+              </div>
+            </div>
+            <div class="hidden lg:block flex-1"></div>
+          </div>
+
+          <!-- Entry 2: Examgo Web -->
+          <div class="timeline-entry" data-aos="fade-right" data-aos-delay="100">
+            <div class="timeline-card">
+              <div class="timeline-icon bg-blue-500/10 text-blue-400 border-blue-500/30">
+                <i class="ri-graduation-cap-line text-xl"></i>
+              </div>
+              <div class="timeline-date">2021 – Present</div>
+              <h3 class="timeline-title">Web Developer</h3>
+              <div class="timeline-company">
+                <i class="ri-building-line"></i> Examgo Web — Student Study Platform
+              </div>
+              <p class="timeline-desc">
+                Developed and maintained key features for Examgo, an expansive student study platform serving learners across Cameroon. Worked with Laravel, MySQL and React to build a seamless, high-performance learning experience.
+              </p>
+              <span class="timeline-badge">Laravel</span>
+              <span class="timeline-badge">React</span>
+              <span class="timeline-badge">MySQL</span>
+            </div>
+            <div class="timeline-dot-wrapper">
+              <div class="timeline-dot border-blue-400">
+                <div class="timeline-dot-inner bg-blue-400"></div>
+              </div>
+            </div>
+            <div class="hidden lg:block flex-1"></div>
+          </div>
+
+          <!-- Entry 3: CodeTech Buea -->
+          <div class="timeline-entry lg:flex-row-reverse" data-aos="fade-left" data-aos-delay="100">
+            <div class="timeline-card">
+              <div class="timeline-icon bg-purple-500/10 text-purple-400 border-purple-500/30">
+                <i class="ri-team-line text-xl"></i>
+              </div>
+              <div class="timeline-date">2020 – Present</div>
+              <h3 class="timeline-title">Team Member & Contributor</h3>
+              <div class="timeline-company">
+                <i class="ri-building-line"></i> CodeTech Buea
+              </div>
+              <p class="timeline-desc">
+                Active member of CodeTech Buea, contributing to community projects, hackathons, and collaborative software builds. Participating in knowledge-sharing sessions and mentoring upcoming developers within the community.
+              </p>
+              <span class="timeline-badge">Community</span>
+              <span class="timeline-badge">Collaboration</span>
+              <span class="timeline-badge">Mentorship</span>
+            </div>
+            <div class="timeline-dot-wrapper">
+              <div class="timeline-dot border-purple-400">
+                <div class="timeline-dot-inner bg-purple-400"></div>
+              </div>
+            </div>
+            <div class="hidden lg:block flex-1"></div>
+          </div>
+
+          <!-- Entry 4: Freelance Tech Educator -->
+          <div class="timeline-entry" data-aos="fade-right" data-aos-delay="100">
+            <div class="timeline-card">
+              <div class="timeline-icon bg-green-500/10 text-green-400 border-green-500/30">
+                <i class="ri-book-open-line text-xl"></i>
+              </div>
+              <div class="timeline-date">2020 – Present</div>
+              <h3 class="timeline-title">Tech Educator & Trainer</h3>
+              <div class="timeline-company">
+                <i class="ri-map-pin-line"></i> Buea, Cameroon (Freelance)
+              </div>
+              <p class="timeline-desc">
+                Providing hands-on tech training to students and young professionals in areas including HTML/CSS, JavaScript, PHP/Laravel, React, graphic design, and database management. Helping bridge the digital skills gap in the region.
+              </p>
+              <span class="timeline-badge">Teaching</span>
+              <span class="timeline-badge">Training</span>
+              <span class="timeline-badge">Mentorship</span>
+            </div>
+            <div class="timeline-dot-wrapper">
+              <div class="timeline-dot border-green-400">
+                <div class="timeline-dot-inner bg-green-400"></div>
+              </div>
+            </div>
+            <div class="hidden lg:block flex-1"></div>
+          </div>
+
+          <!-- Entry 5: Education (HND) -->
+          <div class="timeline-entry lg:flex-row-reverse" data-aos="fade-left" data-aos-delay="100">
+            <div class="timeline-card">
+              <div class="timeline-icon bg-pink-500/10 text-pink-400 border-pink-500/30">
+                <i class="ri-book-read-line text-xl"></i>
+              </div>
+              <div class="timeline-date">Graduated</div>
+              <h3 class="timeline-title">HND Software Engineering</h3>
+              <div class="timeline-company">
+                <i class="ri-building-line"></i> Trustech University, Buea
+              </div>
+              <p class="timeline-desc">
+                Completed higher national diploma focused on core software engineering principles, data structures, and practical application development.
+              </p>
+              <span class="timeline-badge">Education</span>
+              <span class="timeline-badge">Computer Science</span>
+            </div>
+            <div class="timeline-dot-wrapper">
+              <div class="timeline-dot border-pink-400">
+                <div class="timeline-dot-inner bg-pink-400"></div>
+              </div>
+            </div>
+            <div class="hidden lg:block flex-1"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PROJECTS SECTION -->
+  <!-- ============================================================ -->
+  <section id="projects" class="py-28 bg-surface relative overflow-hidden">
+    <div class="blob-soft blob-soft-2"></div>
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Portfolio</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">A selection of my best work — from SaaS products to community platforms.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+
+        <!-- Project 1: StockBasin -->
+        <div class="project-card group" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-img-wrapper">
+            <div class="project-img-placeholder bg-gradient-to-br from-primary-800 to-violet-900">
+              <i class="ri-stack-line text-6xl text-primary-300 opacity-40"></i>
+              <div class="project-img-overlay">
+                <div class="flex gap-3">
+                  <a href="#" target="_blank" class="project-link-btn">
+                    <i class="ri-external-link-line"></i> Live
+                  </a>
+                  <a href="https://github.com/" target="_blank" class="project-link-btn project-link-ghost">
+                    <i class="ri-github-line"></i> Code
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="project-category">Inventory System</span>
+              <span class="ml-auto w-2 h-2 rounded-full bg-green-400"></span>
+              <span class="text-xs text-white/40">Live</span>
+            </div>
+            <h3 class="project-title">StockBasin</h3>
+            <p class="project-desc">A comprehensive inventory & stock management system for businesses. Features real-time tracking, reporting dashboards, supplier management, and multi-user roles.</p>
+            <div class="project-tags">
+              <span>Laravel</span><span>MySQL</span><span>JavaScript</span><span>Bootstrap</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Examgo Platform -->
+        <div class="project-card group" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-img-wrapper">
+            <div class="project-img-placeholder bg-gradient-to-br from-blue-900 to-cyan-900">
+              <i class="ri-graduation-cap-line text-6xl text-blue-300 opacity-40"></i>
+              <div class="project-img-overlay">
+                <div class="flex gap-3">
+                  <a href="#" target="_blank" class="project-link-btn">
+                    <i class="ri-external-link-line"></i> Live
+                  </a>
+                  <a href="https://github.com/" target="_blank" class="project-link-btn project-link-ghost">
+                    <i class="ri-github-line"></i> Code
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="project-category">EdTech Platform</span>
+              <span class="ml-auto w-2 h-2 rounded-full bg-green-400"></span>
+              <span class="text-xs text-white/40">Live</span>
+            </div>
+            <h3 class="project-title">Examgo Web</h3>
+            <p class="project-desc">A student study and exam preparation platform for Cameroonian learners. Features past questions library, timed practice exams, progress tracking, and multi-subject support.</p>
+            <div class="project-tags">
+              <span>Laravel</span><span>React</span><span>MySQL</span><span>REST API</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Nolivers -->
+        <div class="project-card group" data-aos="fade-up" data-aos-delay="300">
+          <div class="project-img-wrapper">
+            <div class="project-img-placeholder bg-gradient-to-br from-emerald-900 to-teal-900">
+              <i class="ri-building-line text-6xl text-emerald-300 opacity-40"></i>
+              <div class="project-img-overlay">
+                <div class="flex gap-3">
+                  <a href="https://nolivers.com" target="_blank" class="project-link-btn">
+                    <i class="ri-external-link-line"></i> Live
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="project-category">Enterprise System</span>
+              <span class="ml-auto w-2 h-2 rounded-full bg-green-400"></span>
+              <span class="text-xs text-white/40">Live</span>
+            </div>
+            <h3 class="project-title">Nolivers.com</h3>
+            <p class="project-desc">A comprehensive enterprise management system handling internal company activities in Buea. Features income & expenses tracking, job management, receipt processing, and detailed reporting.</p>
+            <div class="project-tags">
+              <span>Laravel</span><span>MySQL</span><span>Tailwind CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: CodeSpring Hub -->
+        <div class="project-card group" data-aos="fade-up" data-aos-delay="400">
+          <div class="project-img-wrapper">
+            <div class="project-img-placeholder bg-gradient-to-br from-purple-900 to-pink-900">
+              <i class="ri-rocket-line text-6xl text-purple-300 opacity-40"></i>
+              <div class="project-img-overlay">
+                <div class="flex gap-3">
+                  <a href="#" target="_blank" class="project-link-btn">
+                    <i class="ri-external-link-line"></i> Live
+                  </a>
+                  <a href="https://github.com/" target="_blank" class="project-link-btn project-link-ghost">
+                    <i class="ri-github-line"></i> Code
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="project-category">Community Platform</span>
+              <span class="ml-auto w-2 h-2 rounded-full bg-accent"></span>
+              <span class="text-xs text-white/40">In Dev</span>
+            </div>
+            <h3 class="project-title">CodeSpring Hub</h3>
+            <p class="project-desc">The digital home of CodeSpring Innovations — a community platform for developers in Buea featuring project showcases, event management, and peer collaboration tools.</p>
+            <div class="project-tags">
+              <span>Next.js</span><span>Tailwind</span><span>MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View more CTA -->
+      <div class="text-center mt-12" data-aos="fade-up">
+        <a href="https://github.com/" target="_blank"
+           class="inline-flex items-center gap-2 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-medium px-8 py-4 rounded-full transition-all duration-300">
+          <i class="ri-github-fill text-xl"></i> View More on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TEACHING SECTION -->
+  <!-- ============================================================ -->
+  <section id="teaching" class="py-28 relative">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Education</span>
+        <h2 class="section-title">I Also Teach</h2>
+        <p class="section-subtitle">Empowering the next generation of African developers with practical, industry-ready skills.</p>
+      </div>
+
+      <!-- Teaching content -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-16">
+
+        <!-- Left: What I teach -->
+        <div data-aos="fade-right" data-aos-delay="100">
+          <h3 class="text-2xl font-display font-bold text-white mb-6">What I Teach</h3>
+          <div class="flex flex-col gap-4">
+
+            <div class="teaching-item">
+              <div class="teaching-icon bg-blue-500/10 text-blue-400"><i class="ri-html5-line"></i></div>
+              <div>
+                <p class="font-semibold text-white">Web Development Fundamentals</p>
+                <p class="text-white/50 text-sm">HTML, CSS, JavaScript from scratch to advanced</p>
+              </div>
+            </div>
+
+            <div class="teaching-item">
+              <div class="teaching-icon bg-violet-500/10 text-violet-400"><i class="ri-code-box-line"></i></div>
+              <div>
+                <p class="font-semibold text-white">Backend Development</p>
+                <p class="text-white/50 text-sm">PHP, Laravel, MySQL, REST APIs</p>
+              </div>
+            </div>
+
+            <div class="teaching-item">
+              <div class="teaching-icon bg-cyan-500/10 text-cyan-400"><i class="ri-reactjs-line"></i></div>
+              <div>
+                <p class="font-semibold text-white">Frontend Frameworks</p>
+                <p class="text-white/50 text-sm">React.js, Next.js, Tailwind CSS</p>
+              </div>
+            </div>
+
+            <div class="teaching-item">
+              <div class="teaching-icon bg-pink-500/10 text-pink-400"><i class="ri-palette-line"></i></div>
+              <div>
+                <p class="font-semibold text-white">Graphic Design</p>
+                <p class="text-white/50 text-sm">Logo design, branding, digital marketing visuals</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: CTA card -->
+        <div data-aos="fade-left" data-aos-delay="200">
+          <div class="teaching-cta-card">
+            <div class="text-5xl mb-4">🎓</div>
+            <h3 class="text-2xl font-display font-bold text-white mb-3">Ready to Learn?</h3>
+            <p class="text-white/60 text-base mb-8 leading-relaxed">
+              Whether you're a complete beginner or looking to level up your skills, I offer personalized one-on-one and group sessions tailored to your pace and goals. Let's build something together!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a href="https://wa.me/237672738725" target="_blank"
+                 class="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-green-500/30">
+                <i class="ri-whatsapp-line text-xl"></i> Book a Session
+              </a>
+              <a href="#contact"
+                 class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/10 text-white font-medium px-6 py-3 rounded-full transition-all duration-300">
+                Send a Message
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CONTACT SECTION -->
+  <!-- ============================================================ -->
+  <section id="contact" class="py-28 bg-surface relative overflow-hidden">
+    <div class="hero-blob hero-blob-contact"></div>
+    <div class="max-w-5xl mx-auto px-6">
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Let's Talk</span>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Have a project in mind or want to collaborate? I'm just a message away.</p>
+      </div>
+
+      <div class="max-w-2xl mx-auto mt-16 text-center">
+
+        <!-- Contact Info Centerized -->
+        <div data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-xl font-semibold text-white mb-4">Let's Work Together</h3>
+          <p class="text-white/60 text-base leading-relaxed mb-10">
+            I'm open to freelance projects, full-time roles, and collaborative opportunities. Feel free to reach out via email or WhatsApp!
+          </p>
+
+          <div class="flex flex-col sm:flex-row justify-center gap-4 mb-10">
+            <a href="mailto:keghamngum@gmail.com" class="contact-info-item flex-1">
+              <div class="contact-info-icon mx-auto mb-3"><i class="ri-mail-line text-2xl text-primary-400"></i></div>
+              <div>
+                <p class="text-xs text-white/40 uppercase tracking-wider mb-0.5">Email</p>
+                <p class="text-white font-medium">keghamngum@gmail.com</p>
+              </div>
+            </a>
+            <a href="https://wa.me/237672738725" target="_blank" class="contact-info-item flex-1">
+              <div class="contact-info-icon mx-auto mb-3"><i class="ri-whatsapp-line text-2xl text-green-400"></i></div>
+              <div>
+                <p class="text-xs text-white/40 uppercase tracking-wider mb-0.5">WhatsApp</p>
+                <p class="text-white font-medium">+237 672 738 725</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Social row -->
+          <div class="flex items-center justify-center gap-4">
+            <a href="https://github.com/ngumcaleb" target="_blank" class="social-icon-lg"><i class="ri-github-fill"></i></a>
+            <a href="https://www.linkedin.com/in/ngum-caleb-kegham-1a380b317/" target="_blank" class="social-icon-lg"><i class="ri-linkedin-fill"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100091896206517" target="_blank" class="social-icon-lg"><i class="ri-facebook-fill"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SWEET PREMIUM FOOTER -->
+  <!-- ============================================================ -->
+  <!-- ============================================================ -->
+  <!-- SWEET PREMIUM FOOTER -->
+  <!-- ============================================================ -->
+  <footer class="relative pt-24 pb-12 bg-dark overflow-hidden border-t border-white/5">
+    <!-- Decorative glow in footer -->
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-64 bg-primary-600/10 rounded-t-full filter blur-[120px] pointer-events-none z-0"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+        
+        <!-- Brand Core -->
+        <div class="lg:col-span-2">
+          <a href="#hero" class="font-display font-800 text-3xl tracking-tighter flex items-center gap-0.5 mb-6">
+            <span class="text-white">Ngum</span><span class="text-accent">Caleb</span><span class="text-white/50 text-2xl">.</span>
+          </a>
+          <p class="text-white/60 text-base leading-relaxed max-w-sm mb-8">
+            Building digital experiences that combine robust engineering with premium aesthetics. Founder of CodeSpring Innovations in Buea, Cameroon.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="https://github.com/ngumcaleb" target="_blank" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary-600 flex items-center justify-center text-white/70 hover:text-white transition-all duration-300 hover:-translate-y-1">
+              <i class="fa-brands fa-github text-lg"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/ngum-caleb-kegham-1a380b317/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary-600 flex items-center justify-center text-white/70 hover:text-white transition-all duration-300 hover:-translate-y-1">
+              <i class="fa-brands fa-linkedin-in text-lg"></i>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100091896206517" target="_blank" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary-600 flex items-center justify-center text-white/70 hover:text-white transition-all duration-300 hover:-translate-y-1">
+              <i class="fa-brands fa-facebook-f text-lg"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Navigation</h4>
+          <ul class="flex flex-col gap-3">
+            <li><a href="#about" class="text-white/60 hover:text-accent transition-colors text-sm">About Me</a></li>
+            <li><a href="#projects" class="text-white/60 hover:text-accent transition-colors text-sm">Portfolio</a></li>
+            <li><a href="#experience" class="text-white/60 hover:text-accent transition-colors text-sm">Experience</a></li>
+            <li><a href="resume.html" target="_blank" class="text-white/60 hover:text-accent transition-colors text-sm">View Resume</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact details -->
+        <div>
+          <h4 class="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Contact Info</h4>
+          <ul class="flex flex-col gap-4 text-sm">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-accent mt-1"></i>
+              <span class="text-white/60">Buea, Southwest Region<br>Cameroon</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-accent"></i>
+              <a href="mailto:keghamngum@gmail.com" class="text-white/60 hover:text-white transition-colors">keghamngum@gmail.com</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-brands fa-whatsapp text-accent text-lg"></i>
+              <a href="https://wa.me/237672738725" target="_blank" class="text-white/60 hover:text-white transition-colors">+237 672 738 725</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 mt-8">
+        <p class="text-white/40 text-sm">
+          &copy; <span id="current-year">2024</span> Ngum Caleb. All rights reserved.
+        </p>
+        <div class="flex items-center gap-1 text-sm text-white/40">
+          Designed with <i class="fa-solid fa-heart text-red-500 mx-1"></i> by me
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AOS Script -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+  <script>
+    // Set current year in footer dynamically
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ngum Caleb - Resume</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Remixicon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0B0B18', // Deep Navy from portfolio
+              accent: '#6358f5', // Purple-blue accent
+              light: '#f8fafc',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Premium A4 Print Layout */
+    body {
+      background-color: #e2e8f0; /* Gray bg outside the A4 page for screen viewing */
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 2rem auto;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      display: flex;
+      overflow: hidden;
+      position: relative;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    
+    /* Elegant Print Rules */
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      body {
+        margin: 0;
+        background: white;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .a4-page {
+        margin: 0 !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 297mm !important;
+        display: flex !important;
+        flex-direction: row !important;
+        page-break-inside: avoid;
+      }
+      .resume-sidebar {
+        width: 32% !important;
+        min-height: 297mm !important;
+        background-color: #0B0B18 !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .resume-main {
+        width: 68% !important;
+        min-height: 297mm !important;
+        background-color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .print-btn {
+        display: none !important;
+      }
+      /* Force text colors when printing */
+      .section-title-light { color: white !important; }
+      .job-company { color: #6358f5 !important; }
+      .job-title { color: #0B0B18 !important; }
+    }
+
+    .resume-sidebar {
+      width: 32%;
+      background-color: #0B0B18; /* Consistent with portfolio brand */
+      color: rgba(255, 255, 255, 0.8);
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .resume-main {
+      width: 68%;
+      background-color: white;
+      padding: 3rem;
+      color: #334155;
+    }
+
+    .section-title-light {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .section-title-dark {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0B0B18;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title-dark::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: #f1f5f9;
+      margin-left: 1rem;
+    }
+
+    .profile-img-container {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 2rem auto;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      position: relative;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      filter: grayscale(100%);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .contact-icon {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a78bfa;
+    }
+
+    .skill-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin: 0 0.5rem 0.5rem 0;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+      page-break-inside: avoid;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      width: 2px;
+      height: 100%;
+      background: #e2e8f0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -0.25rem;
+      top: 0.4rem;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: #6358f5;
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px #e2e8f0;
+    }
+
+    .job-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: #0B0B18;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .job-company {
+      font-weight: 600;
+      color: #6358f5;
+      font-size: 1rem;
+      margin-top: 0.25rem;
+    }
+
+    .job-date {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.25rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .job-desc {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: #475569;
+    }
+    
+    .job-desc ul {
+      list-style-type: disc;
+      padding-left: 1rem;
+      margin-top: 0.5rem;
+    }
+    
+    .job-desc li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Print Button overlay */
+    .print-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background-color: #6358f5;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 10px 15px -3px rgba(99, 88, 245, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      z-index: 50;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #5438eb;
+      transform: translateY(-2px);
+    }
+    
+    /* Responsive overrides for smaller screens viewing the HTML */
+    @media (max-width: 768px) {
+      .a4-page {
+        width: 100%;
+        margin: 0;
+        flex-direction: column;
+        height: auto;
+      }
+      .resume-sidebar, .resume-main {
+        width: 100%;
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn" onclick="window.print()">
+    <i class="ri-printer-line text-xl"></i> Print / Save PDF
+  </button>
+
+  <div class="a4-page">
+    
+    <!-- ============================================== -->
+    <!-- LEFT SIDEBAR (Dark) -->
+    <!-- ============================================== -->
+    <div class="resume-sidebar">
+      
+      <!-- Profile Image -->
+      <div class="profile-img-container">
+        <img src="assets/profile_updated.png" alt="Ngum Caleb" class="profile-img" />
+      </div>
+
+      <!-- Contact Info -->
+      <div class="mb-10">
+        <h2 class="section-title-light">Contact</h2>
+        
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ri-mail-fill"></i></div>
+          <div class="break-words w-full">keghamngum@gmail.com</div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ri-whatsapp-fill"></i></div>
+          <div>+237 672 738 725</div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ri-map-pin-fill"></i></div>
+          <div>Buea, SW, Cameroon</div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ri-linkedin-fill"></i></div>
+          <div>linkedin.com/in/ngum-caleb...</div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="ri-github-fill"></i></div>
+          <div>github.com/ngumcaleb</div>
+        </div>
+      </div>
+
+      <!-- Core Skills -->
+      <div class="mb-10">
+        <h2 class="section-title-light">Core Skills</h2>
+        <div class="mb-4">
+          <h3 class="text-sm font-semibold text-white mb-2">Frontend</h3>
+          <span class="skill-badge">HTML/CSS</span>
+          <span class="skill-badge">JavaScript</span>
+          <span class="skill-badge">React.js</span>
+          <span class="skill-badge">Next.js</span>
+          <span class="skill-badge">Tailwind CSS</span>
+        </div>
+        
+        <div class="mb-4">
+          <h3 class="text-sm font-semibold text-white mb-2">Backend & DB</h3>
+          <span class="skill-badge">PHP</span>
+          <span class="skill-badge">Laravel</span>
+          <span class="skill-badge">MySQL</span>
+          <span class="skill-badge">REST APIs</span>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold text-white mb-2">Tools & Design</h3>
+          <span class="skill-badge">Git & GitHub</span>
+          <span class="skill-badge">Graphic Design</span>
+          <span class="skill-badge">Figma</span>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <h2 class="section-title-light">Education</h2>
+        <div class="mb-4">
+          <h3 class="font-bold text-white text-sm">HND Software Engineering</h3>
+          <p class="text-xs text-brand-accent mt-1">Trustech University Buea</p>
+          <p class="text-xs text-white/50 mt-1">Graduated</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- RIGHT MAIN CONTENT (Light) -->
+    <!-- ============================================== -->
+    <div class="resume-main">
+      
+      <!-- Header -->
+      <div class="mb-8">
+        <h1 class="font-display font-extrabold text-5xl text-brand-dark tracking-tight leading-none mb-2 uppercase">
+          Ngum <span class="text-brand-accent">Caleb</span>
+        </h1>
+        <h2 class="font-sans font-medium text-xl text-slate-500 tracking-wide uppercase">
+          Full-Stack Software Engineer
+        </h2>
+      </div>
+
+      <!-- Profile Summary -->
+      <div class="mb-8">
+        <p class="text-sm text-slate-600 leading-relaxed font-medium">
+          Dedicated and innovative Full-Stack Software Engineer with over 4 years of experience building scalable, dynamic web applications and enterprise systems. Founder of CodeSpring Innovations in Buea, with a proven track record delivering impactful EdTech platforms, enterprise resource tools, and complex inventory systems utilizing Laravel, React, Next.js, and Tailwind CSS.
+        </p>
+      </div>
+
+      <!-- Work Experience -->
+      <div class="mb-8">
+        <h2 class="section-title-dark"><i class="ri-briefcase-4-line text-brand-accent"></i> Experience</h2>
+        
+        <!-- Job 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3 class="job-title">Founder & Lead Developer</h3>
+          <div class="job-company">CodeSpring Innovations</div>
+          <div class="job-date"><i class="ri-calendar-event-line"></i> 2022 — Present | Buea, Cameroon</div>
+          <div class="job-desc">
+            <ul>
+              <li>Founded a tech innovation hub driving product development and mentoring regional developers.</li>
+              <li>Architected and scaling <strong class="text-slate-800">CodeSpring Hub</strong>, a community collaboration platform built with Next.js and Tailwind.</li>
+              <li>Spearheaded full-stack development life cycles from technical specifications to deployment.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3 class="job-title">Full-Stack Developer</h3>
+          <div class="job-company">Nolivers Enterprise</div>
+          <div class="job-date"><i class="ri-calendar-event-line"></i> 2023 — Present | Buea, Cameroon</div>
+          <div class="job-desc">
+            <ul>
+              <li>Developed <strong class="text-slate-800">Nolivers.com</strong>, an internal enterprise management SaaS handling critical business functions.</li>
+              <li>Implemented tracking systems for company income, expenses, internal jobs, and receipt processing using Laravel and MySQL.</li>
+              <li>Generated comprehensive analytics reports to assist stakeholders in decision-making.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3 class="job-title">Web Developer</h3>
+          <div class="job-company">Examgo Web Platform</div>
+          <div class="job-date"><i class="ri-calendar-event-line"></i> 2021 — Present | Remote / Cameroon</div>
+          <div class="job-desc">
+            <ul>
+              <li>Developed and maintained core features for a vast EdTech platform serving students across Cameroon.</li>
+              <li>Engineered interactive study portals utilizing React.js integrated with a robust Laravel API backend.</li>
+              <li>Optimized complex database queries ensuring high performance under concurrent exam simulations.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Select Projects -->
+      <div>
+        <h2 class="section-title-dark"><i class="ri-rocket-2-line text-brand-accent"></i> Key Projects</h2>
+        
+        <div class="mb-4">
+          <h3 class="font-bold text-slate-800 text-sm">StockBasin <span class="text-xs font-normal text-slate-500 bg-slate-100 px-2 py-0.5 rounded ml-2">Laravel, MySQL, JS</span></h3>
+          <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+            Engineered a comprehensive inventory and stock management system with real-time tracking, supplier management, and multi-user role authentication ensuring operational efficiency for businesses.
+          </p>
+        </div>
+
+        <div>
+           <h3 class="font-bold text-slate-800 text-sm">Tech Educator & Mentor <span class="text-xs font-normal text-slate-500 bg-slate-100 px-2 py-0.5 rounded ml-2">CodeTech Buea</span></h3>
+          <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+            Actively contributing to CodeTech Buea and organizing bootcamps to teach modern HTML/CSS, JavaScript, PHP/Laravel, and Graphic Design bridging the local digital divide.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
